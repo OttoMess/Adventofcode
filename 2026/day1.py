@@ -27,9 +27,38 @@ class Puzzle1:
         self.input = data
 
     def part1(self)-> int:
-        return 0
+        collector = {}
+
+        for i in self.input:
+            if i not in collector:
+                collector[i] = 1
+            else:
+                collector[i] += 1
+
+        lijst = dict(sorted(collector.items(), key=lambda item: item[1], reverse=True))
+        answer = 1
+        keys_tuple = tuple(lijst.keys())
+        for j in range(3):
+            answer *= int(keys_tuple[j])
+
+        return answer
 
     def part2(self)-> int:
+        collector = {}
+
+        for i in self.input:
+            if i not in collector:
+                collector[i] = 1
+            else:
+                collector[i] += 1
+
+        lijst = dict(sorted(collector.items(), key=lambda item: item[1]))
+        answer = 1
+        keys_tuple = tuple(lijst.keys())
+        for j in range(3):
+            answer *= int(keys_tuple[j])
+
+        return answer
         return 0
 
 
