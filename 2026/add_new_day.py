@@ -10,10 +10,10 @@ except ValueError:
     exit()
 
 
-base = "AoC_inputs/2025/"
+base = "AoC_inputs/2026/"
 day = base + "day_" + day_number + ".txt"
 example = base + "day_" + day_number + "_example.txt"
-python = "./2026/day" + day_number + ".py"
+python = "Adventofcode/2026/day" + day_number + ".py"
 
 if not os.path.exists(day):
     open(day, "a").close()
@@ -28,17 +28,17 @@ else:
     print(f"already exists: {example}")
 
 if not os.path.exists(python):
-    shutil.copyfile("./2025/blank.txt", python)
-    print(f"made: {"/2025/day" + day_number + ".py"}")
+    shutil.copyfile("Adventofcode/2026/blank.txt", python)
+    print(f"made: {"/2026/day" + day_number + ".py"}")
 
-    with open(r"2025/day" + day_number + ".py", "r") as file:
+    with open(r"Adventofcode/2026/day" + day_number + ".py", "r") as file:
         data = file.read()
 
         for _ in range(5):
             w = data.index("q")
             data = data[:w] + day_number + data[w + 1 :]
 
-    with open(r"2025/day" + day_number + ".py", "w") as file:
+    with open(r"Adventofcode/2026/day" + day_number + ".py", "w") as file:
         file.write(data)
 else:
     print(f"already exists: {python}")
