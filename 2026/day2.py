@@ -13,6 +13,7 @@ class Puzzle2:
         self.input = list()
 
         print(self.file_path)
+        self.base=['r','o','y','g','b','v']
         self.read_txt()
 
         print(f"output part one: {self.part1()}")
@@ -28,22 +29,53 @@ class Puzzle2:
         self.input = data
 
     def part1(self)-> int:
-        base = ['r','o','y','g','b','v']
         index =0
         count_steps = 0
         for target in self.input:
-            if target == base[index]:
+            if target == self.base[index]:
                 count_steps += 6
             else:
-                while target != base[index]:
+                while target != self.base[index]:
                     count_steps +=1 
                     index +=1
                     index = index %6 
         return count_steps
 
     def part2(self)-> int:
+        options_dict = dict()
+        for i in self.input:
+            if i not in options_dict:
+                options_dict[i] = 1
+            else:
+                options_dict[i] += 1
+        options = list(options_dict.keys())
+        steps = 0
+
+
+        current = 'r'
+        location = self.base.index(current)
+        prio_list = [(self.base[(location -i) %6],6-i) for i in range(6)]
+
+        #TODO hoe moet ik zorgen dat in de volgorde bepaal? Heb all ingredienten maar lukt nog even niet om het op te lossen.
+
+        for i in prio_list:
+            check = i
+            if check[0] in options:
+                if check[0] == current:
+                    steps += check[1] 
+                    options_dict[check[0]] -=1
+                else:
+                    current = check[0]
+                    steps += check[1]
+                    options_dict[check[0]] -=1 
+            else:
+                continue
+
+        best_option = ""
+
+
         return 0
 
 
-# Puzzle2(EXAMPLE)
-Puzzle2(INPUT)
+Puzzle2(EXAMPLE)
+# Puzzle2(INPUT)
