@@ -1,3 +1,4 @@
+import itertools
 import time
 
 
@@ -30,13 +31,33 @@ class Puzzle3:
 
         to_check = []
         for row in self.input:
-            temp = []
+            # after first tree i need to find all sets of tree form that tree in the row then move to next tree
+            # output could be list of set of tree within that row
+            temp = [] # used as left top tree
             for i, plot  in enumerate(row):
-                # after first tree i need to find all sets of tree form that tree in the row then move to next tree
                 if plot == '#': 
                     # tree found
                     temp.append(i)
-        return 0
+            if len(temp) <2:
+                to_check.append([])
+            else:
+                tree_sets = list(itertools.combinations(temp, 2))
+                to_check.append(tree_sets)
+
+        # to_check is list of all tree pairs in the same row. Next step is to find spacing and see if on corrert
+        # row the same tree pair excist. 
+
+        tree_squares = 0
+        for i, row in enumerate(to_check):
+            for tree_pair in row:
+                spacing = tree_pair[1] - tree_pair[0]
+                bottom_row = i+spacing
+                if bottom_row >= len(to_check): # assure not looking out of the range
+                    continue
+                elif tree_pair in to_check[bottom_row]:
+                    tree_squares += 1
+
+        return tree_squares
 
     def part2(self)-> int:
         return 0
