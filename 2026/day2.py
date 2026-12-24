@@ -36,9 +36,9 @@ class Puzzle2:
                 count_steps += 6
             else:
                 while target != self.base[index]:
-                    count_steps +=1 
+                    count_steps += 1 
                     index +=1
-                    index = index %6 
+                    index = index % 6 
         return count_steps
 
     def part2(self)-> int:
@@ -56,6 +56,7 @@ class Puzzle2:
 
         option_left = True
         while option_left:
+            # if option sis is dict by 0 count, no steps are added and will be removed
             location = self.base.index(current)
             prio_list = [(self.base[(location -i) %6],6-i) for i in range(6)]
 
