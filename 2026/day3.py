@@ -60,6 +60,10 @@ class Puzzle3:
         return tree_squares
 
     def part2(self)-> int:
+
+    #  alter the way of solving or try to rotate the field. 
+    #  there is a center point in the data
+    #  how to prevent counting the same tree squares
         return 0
 
 
