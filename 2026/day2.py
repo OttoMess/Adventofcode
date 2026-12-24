@@ -53,29 +53,39 @@ class Puzzle2:
 
 
         current = 'r'
-        location = self.base.index(current)
-        prio_list = [(self.base[(location -i) %6],6-i) for i in range(6)]
 
-        #TODO hoe moet ik zorgen dat in de volgorde bepaal? Heb all ingredienten maar lukt nog even niet om het op te lossen.
+        option_left = True
+        while option_left:
+            location = self.base.index(current)
+            prio_list = [(self.base[(location -i) %6],6-i) for i in range(6)]
 
-        for i in prio_list:
-            check = i
-            if check[0] in options:
-                if check[0] == current:
-                    steps += check[1] 
-                    options_dict[check[0]] -=1
+            #repeat to same color
+            if prio_list[0][0] in options :
+                # moving to same color which is 6 steps
+                # checking the number of times 
+                amount = options_dict[current]
+                steps += 6 * amount
+
+                # remove option for dict and list
+                options_dict.pop(current)
+                options = list(options_dict.keys())
+
+            # move to new collor 
+            for i in prio_list:
+                check = i
+                if check[0] in options:
+                        current = check[0]
+                        steps += check[1]
+                        options_dict[check[0]] -=1
+                        break
                 else:
-                    current = check[0]
-                    steps += check[1]
-                    options_dict[check[0]] -=1 
-            else:
-                continue
+                    continue
 
-        best_option = ""
-
-
-        return 0
+            if len(options) ==0:
+                option_left = False
+            
+        return steps
 
 
 Puzzle2(EXAMPLE)
-# Puzzle2(INPUT)
+Puzzle2(INPUT)
